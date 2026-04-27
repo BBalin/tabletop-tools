@@ -6,7 +6,11 @@
  * @returns {boolean} whether the wizard can cast the spell
  */
 function canCastSpell(isSpellPrepared, hasScroll) {
-  // TODO
+  if (isSpellPrepared === true || hasScroll === true) {
+    return true;
+  } else {
+    return false;
+  }
 }
 
 /**
@@ -17,7 +21,11 @@ function canCastSpell(isSpellPrepared, hasScroll) {
  * @returns {boolean} whether the creature is hidden from the observer
  */
 function isHidden(hiding, aware) {
-  // TODO
+  if (hiding === true || !aware) {
+    return true;
+  } else {
+    return false;
+  }
 }
 
 /**
@@ -29,6 +37,11 @@ function isHidden(hiding, aware) {
  */
 function doesStrikeHit(attack, ac) {
   // TODO
+  if (attack >= ac) {
+    return true;
+  } else {
+    return false;
+  }
 }
 
 /**
@@ -40,6 +53,11 @@ function doesStrikeHit(attack, ac) {
  */
 function doesStrikeCrit(attack, ac) {
   // TODO
+  if (attack >= ac + 10) {
+    return true;
+  } else {
+    return false;
+  }
 }
 
 /**
@@ -52,6 +70,12 @@ function doesStrikeCrit(attack, ac) {
  */
 function heal(maxHp, currentHp, healAmount) {
   // TODO
+  if (currentHp < maxHp && currentHp + healAmount <= maxHp) {
+    let newHp = currentHp + healAmount;
+    return newHp;
+  } else if (currentHp + healAmount > maxHp) {
+    return maxHp;
+  }
 }
 
 /**
@@ -72,6 +96,22 @@ function heal(maxHp, currentHp, healAmount) {
  */
 function getProficiencyBonus(level, rank) {
   // TODO
+  if (rank === 1) {
+    let proficiencyBonus = level + 2;
+    return proficiencyBonus;
+  } else if (rank === 2) {
+    let proficiencyBonus = level + 4;
+    return proficiencyBonus;
+  } else if (rank === 3) {
+    let proficiencyBonus = level + 6;
+    return proficiencyBonus;
+  } else if (rank === 4) {
+    let proficiencyBonus = level + 8;
+    return proficiencyBonus;
+  } else {
+    let proficiencyBonus = level;
+    return proficiencyBonus;
+  }
 }
 
 /**
@@ -86,6 +126,13 @@ function getProficiencyBonus(level, rank) {
  */
 function getCoverBonus(behindObstacle, takingCover) {
   // TODO
+  if (behindObstacle && !takingCover) {
+    return "+2 to AC";
+  } else if (behindObstacle && takingCover) {
+    return "+4 to AC";
+  } else {
+    return "No addition to AC";
+  }
 }
 
 /**
@@ -102,6 +149,14 @@ function getCoverBonus(behindObstacle, takingCover) {
  */
 function getRemainingHp(maxHp, currentHp, damage) {
   // TODO
+  if (damage >= maxHp * 2) {
+    return -1;
+  } else if (currentHp - damage <= 0) {
+    return 0;
+  } else {
+    let newHp = currentHp - damage;
+    return newHp;
+  }
 }
 
 /**
@@ -114,6 +169,18 @@ function getRemainingHp(maxHp, currentHp, damage) {
  */
 function canSee(light, vision) {
   // TODO
+  if (vision === "dark") {
+    return true;
+  } else if (
+    (vision === "low-light" && light === "dim") ||
+    light === "bright"
+  ) {
+    return true;
+  } else if (vision === "average" && light === "bright") {
+    return true;
+  } else {
+    return false;
+  }
 }
 
 /**
@@ -128,4 +195,12 @@ function canSee(light, vision) {
  */
 function getStrikeDamage(attack, ac, damage) {
   // TODO
+  if (attack === 20) {
+    let crit = damage * 2;
+    return crit;
+  } else if (attack > ac) {
+    return damage;
+  } else {
+    return 0;
+  }
 }
